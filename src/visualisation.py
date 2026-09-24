@@ -17,7 +17,7 @@ def plot_boxplots(df, attendees_col, temp_col):
     cold = df[df[temp_col] < median_temp][attendees_col]
 
     plt.figure()
-    plt.boxplot([cold, warm], labels=["Cold", "Warm"])
+    plt.boxplot([cold, warm], tick_labels=["Cold", "Warm"])
     plt.title("Cold vs Warm Attendance")
     plt.savefig("images/temp_boxplot.png")
     plt.close()
@@ -28,7 +28,7 @@ def plot_rain(df, attendees_col):
     no_rain = df[df['rain'] == 0][attendees_col]
 
     plt.figure()
-    plt.boxplot([no_rain, rain], labels=["No Rain", "Rain"])
+    plt.boxplot([no_rain, rain], tick_labels=["No Rain", "Rain"])
     plt.title("Rain vs Attendance")
     plt.savefig("images/rain_boxplot.png")
     plt.close()
